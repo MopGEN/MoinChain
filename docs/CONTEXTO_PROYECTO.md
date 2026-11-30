@@ -75,7 +75,7 @@ Título: *Proyecto final IH063 – Criptografía: "Base de datos encadenada con 
   persistencia y usabilidad 10; informe 15; buenas prácticas y comentarios 5.
 - **§7** IA permitida solo como apoyo; no se permite entregar código que el estudiante no pueda explicar. Si no puede explicarlo,
   se considera falta de autoría.
-- El profesor adjuntó tres PDF: `Plantilla.pdf` y `Ejemplo.pdf` (artículos en formato LNCS, de dos columnas) y
+- El profesor adjuntó tres PDF: `Plantilla.pdf` y `Ejemplo.pdf` (artículos en formato LNCS) y
   `Ejemplo Hash - Hoja 1.pdf` (tabla de usuarios con una columna de hash **sin encadenar**).
 
 ---
@@ -230,7 +230,7 @@ Cada fila cita el apartado del enunciado, qué pide, dónde se cumple y cómo se
 | 1 | Hash criptográfico (SHA-256) aplicado a registros | `CalculadorHash.java` con `MessageDigest` SHA-256. Verificado con una implementación independiente en Node.js: `verificacion-independiente.txt` (hashes idénticos) |
 | 2 | Estructura que encadene registros con el hash del anterior | `BloqueAuditoria.java` (`prev_hash`, `hash_actual`, génesis) y `CadenaService.agregar` |
 | 3 | Detectar modificaciones verificando la cadena | `VerificadorCadena.java`, con tres tipos de problema distinguidos |
-| 4 | Documentar funcionamiento, supuestos, limitaciones y mejoras | `informe.pdf` secciones 2, 5 y 6; README de la cadena; este documento |
+| 4 | Documentar funcionamiento, supuestos, limitaciones y mejoras | `informe.pdf` secciones 3 (diseño), 6 (limitaciones) y 7 (mejoras); README de la cadena; este documento |
 
 ### §4.1 Estructura de los registros
 | Campo exigido | Dónde |
@@ -262,10 +262,10 @@ Se modifica un bloque **directo en la base de datos** (sin pasar por la app) y s
 | 1. Código fuente completo en carpeta organizada o repositorio, con README de compilación/ejecución | Repositorio `github.com/MopGEN/MoinChain`; paquete `cadena/`; `monpoint-ms/ms-auth/docs/cadena/README.md` |
 | 2. Informe técnico 4–6 páginas en PDF | `docs/informe/informe.pdf`: **5 páginas** |
 | 2a. Introducción: qué es un hash y qué idea de blockchain se simula | Informe, sección 1 |
-| 2b. Estructura de datos y lógica de encadenamiento | Informe, sección 2 |
-| 2c. Capturas: agregando, mostrando, verificando, detectando alteración | Informe, sección 4, figuras 1–5 (más figura 6 de verificación independiente). **Son salida real de la consola en formato de texto, no pantallazos** |
-| 2d. Limitaciones (por qué NO es blockchain completa) | Informe, sección 5 |
-| 2e. Posibles mejoras | Informe, sección 6 (firma digital, anclaje externo, múltiples nodos, árbol de Merkle, verificación periódica) |
+| 2b. Estructura de datos y lógica de encadenamiento | Informe, sección 3 (3.1 estructura, 3.2 hash y encadenamiento, 3.3 verificación, 3.4 agregar bloques) |
+| 2c. Capturas: agregando, mostrando, verificando, detectando alteración | Informe, sección 5, figuras 1–5 (más figura 6 de verificación independiente). **Son salida real de la terminal renderizada como texto, no pantallazos** |
+| 2d. Limitaciones (por qué NO es blockchain completa) | Informe, sección 6 |
+| 2e. Posibles mejoras | Informe, sección 7 (firma digital, ancla externa, varios nodos, árbol de Merkle, verificación automática) |
 | 3. Demostración breve (opcional) | `demo.sh` y la sección interactiva "Alterar y detectar" de la presentación |
 
 ### §6 Rúbrica (autoevaluación honesta; la nota la pone el profesor)
@@ -275,7 +275,7 @@ Se modifica un bloque **directo en la base de datos** (sin pasar por la app) y s
 | Hash y encadenamiento (25) | SHA-256, génesis, concurrencia resuelta, timestamp truncado, verificación cruzada con Node.js | Bajo |
 | Verificación y detección (25) | Reporta **qué bloque y por qué**, no se detiene en el primer error, cubre alteración, enlace roto, borrado y atacante hábil | Bajo; la limitación del último bloque está explicada |
 | Persistencia y usabilidad (10) | MongoDB, reinicio comprobado, mensajes claros, `demo.sh`. **No hay interfaz gráfica**: se usa API REST | Medio si el profesor espera una pantalla |
-| Informe técnico (15) | 5 páginas con todas las secciones pedidas | Medio: figuras en texto y formato de una columna (ver §9) |
+| Informe técnico (15) | 5 páginas con todas las secciones pedidas | Medio: las capturas son texto de terminal y no pantallazos (ver §9) |
 | Buenas prácticas y comentarios (5) | Javadoc y comentarios en español; nombres claros; clases pequeñas | Bajo |
 
 ### §7 Lineamientos de IA y ética
@@ -291,9 +291,9 @@ implementación y evidencia verificable. Lo que queda no es desarrollo sino revi
 
 ## 9. Pendientes y puntos a revisar por una persona
 
-1. **Formato del informe:** el profesor adjuntó plantillas LNCS (dos columnas); el informe está en **una columna**. Confirmar con el profesor si lo exige.
-2. **Capturas:** son salida de consola renderizada como texto. Si se quieren pantallazos reales, tomarlos ejecutando `demo.sh`.
-3. **Datos de autoría en el informe:** aparece "Víctor Ortiz · Universidad de Guadalajara". Revisar que sea correcto.
+1. **Formato del informe:** el profesor adjuntó plantillas en formato LNCS (una columna, Times 10 pt, título centrado, resumen, secciones numeradas y referencias). El informe sigue esa estructura, pero no replica exactamente las márgenes de LNCS; el enunciado no exige ese formato. Confirmar con el profesor si lo pide.
+2. **Capturas:** son salida de la terminal renderizada como texto. Si se quieren pantallazos reales, tomarlos ejecutando `demo.sh`.
+3. **Datos de autoría en el informe:** Víctor Manuel Ortiz Pérez y Oscar Alejandro Bermúdez Cota, Ingeniería en Ciencias Computacionales, Universidad de Guadalajara; materia Criptografía (IH063), profesor César Alejandro García García. Revisar que sean correctos.
 4. **Ejecutar la demo en la máquina de quien entrega** al menos una vez antes de presentar.
 5. **No verificado:** acceso a `/auth/cadena*` a través del API Gateway (`:8080`); la presentación en otros navegadores o móvil; ejecución con JDK 21 (se usó la 26).
 6. **Limitación a conocer para la defensa:** alterar y recalcular el hash del **último** bloque no se detecta (se resolvería con firma o con anclar el último hash fuera de la base).
