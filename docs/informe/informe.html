@@ -1,89 +1,96 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8">
 <title>Eslabones que no se rompen en silencio</title>
 <style>
-@page{size:A4;margin:2.3cm 2.7cm}
+@page{size:A4;margin:2.2cm 2.4cm}
 *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
-body{font-family:"Times New Roman",Times,serif;font-size:10.5pt;line-height:1.33;color:#000;text-align:justify;margin:0}
-h1{font-size:16pt;line-height:1.2;text-align:center;margin:0 0 4pt;font-weight:bold}
-.sub{font-size:11.5pt;text-align:center;margin:0 0 12pt;font-style:italic}
-.aut{text-align:center;margin:0 0 3pt}
-.afi{text-align:center;font-size:9.5pt;margin:0 0 14pt}
-.resumen{margin:0 0.8cm 10pt;font-size:9.5pt;line-height:1.3}
-h2{font-size:12pt;margin:14pt 0 4pt;font-weight:bold}
-h3{font-size:10.5pt;margin:9pt 0 3pt;font-weight:bold}
-p{margin:0 0 6pt;text-indent:0}
-table{border-collapse:collapse;margin:5pt auto 2pt;font-size:9pt}
-th,td{border:1px solid #333;padding:2pt 7pt;text-align:left;vertical-align:top}
+body{font-family:Arial,Helvetica,sans-serif;font-size:12pt;line-height:1.18;color:#000;text-align:justify;margin:0}
+h1{font-size:14pt;line-height:1.2;text-align:center;margin:0 0 6pt;font-weight:bold}
+.aut{text-align:center;margin:0 0 2pt;font-weight:bold}
+.afi{text-align:center;margin:0 0 10pt}
+.res{margin:0 0 6pt}
+h2{font-size:12pt;margin:12pt 0 4pt;font-weight:bold;text-transform:uppercase}
+h3{font-size:12pt;margin:8pt 0 3pt;font-weight:bold;font-style:italic}
+p{margin:0 0 6pt}
+table{border-collapse:collapse;margin:3pt auto 4pt;font-size:12pt}
+th,td{border:1px solid #333;padding:1.5pt 6pt;text-align:left;vertical-align:top}
 th{background:#eee}
-.cap{font-size:9pt;text-align:center;margin:2pt 0 8pt}
-code{font-family:Consolas,"Courier New",monospace;font-size:9pt}
-.formula{text-align:center;margin:6pt 0 8pt;font-family:Consolas,monospace;font-size:10pt}
-figure{margin:7pt 0;break-inside:avoid;page-break-inside:avoid}
-.term{border:1px solid #222;border-radius:3px;overflow:hidden}
+.tcap{text-align:center;margin:6pt 0 2pt;font-weight:bold}
+.eq{text-align:center;margin:5pt 0 7pt}
+code{font-family:Consolas,"Courier New",monospace;font-size:10.5pt}
+figure{margin:6pt 0;break-inside:avoid;page-break-inside:avoid}
+.term{border:1px solid #222;overflow:hidden}
 .barra{background:#3a3f4b;color:#d8dce6;font:7pt Consolas,monospace;padding:2pt 6pt}
-.term pre{margin:0;background:#1b1e26;color:#e4e7ee;font:6.8pt/1.22 Consolas,"Courier New",monospace;padding:5pt 7pt;white-space:pre-wrap;word-break:break-all;text-align:left}
-figcaption{font-size:9pt;text-align:center;margin-top:3pt}
-ul{margin:2pt 0 6pt 15pt;padding:0}li{margin:0 0 2pt}
-ol.ref{font-size:9pt;margin:2pt 0 0 0;padding-left:20pt}ol.ref li{margin-bottom:3pt}
+.term pre{margin:0;background:#1b1e26;color:#e4e7ee;font:6.8pt/1.2 Consolas,"Courier New",monospace;padding:4pt 7pt;white-space:pre-wrap;word-break:break-all;text-align:left}
+figcaption{text-align:center;margin-top:2pt}
+ul{margin:2pt 0 5pt 16pt;padding:0}li{margin:0 0 2pt}
+ol.ref{padding-left:22pt;margin:2pt 0 0}ol.ref li{margin-bottom:4pt;text-align:left}
 </style></head><body>
 
-<h1>Eslabones que no se rompen en silencio</h1>
-<p class="sub">Una bitácora de autenticación encadenada con SHA-256 (MoinChain)</p>
-<p class="aut"><b>Víctor Manuel Ortiz Pérez</b> y <b>Oscar Alejandro Bermúdez Cota</b></p>
+<h1>Eslabones que no se rompen en silencio: una bitácora de autenticación encadenada con SHA-256 (MoinChain)</h1>
+<p class="aut">Víctor Manuel Ortiz Pérez y Oscar Alejandro Bermúdez Cota</p>
 <p class="afi">Ingeniería en Ciencias Computacionales, Universidad de Guadalajara, México<br>
 Criptografía (IH063) · Profesor: César Alejandro García García</p>
 
-<div class="resumen"><b>Resumen.</b> Los registros de seguridad de un sistema suelen guardarse en archivos de texto que cualquiera con acceso puede modificar sin dejar rastro. En este trabajo convertimos la bitácora del servicio de autenticación de un sistema de punto de venta en una cadena de bloques muy simple: cada registro guarda un hash SHA-256 que depende del registro anterior, de modo que cambiar un dato del pasado rompe la cadena y la aplicación lo detecta y señala el bloque afectado. Explicamos qué es un hash y qué idea de blockchain se simula, describimos la estructura de datos y la lógica de encadenamiento, mostramos la aplicación funcionando (agregar, mostrar, verificar y atacar) y señalamos por qué esto no es una blockchain completa y cómo podría mejorarse.<br>
-<b>Palabras clave:</b> hash criptográfico, SHA-256, blockchain, integridad, bitácora de auditoría.</div>
+<p class="res"><b>Resumen—</b>Las bitácoras de seguridad suelen guardarse como texto que cualquiera con acceso puede modificar sin dejar huella. En este artículo se convierte la bitácora de un servicio de autenticación en una cadena de bloques simple: cada registro guarda un hash SHA-256 que depende del registro anterior, de modo que alterar un dato pasado rompe la cadena y el sistema lo detecta y señala el bloque afectado. Se describen la estructura de datos, la lógica de encadenamiento y la verificación, y se muestran resultados de una ejecución real que incluye un ataque simulado. También se explica por qué el sistema no es una blockchain completa y qué mejoras podrían hacerlo más robusto.</p>
+<p class="res"><b>Palabras clave—</b>función hash, SHA-256, cadena de bloques, integridad de datos, bitácora de auditoría.</p>
 
-<h2>1 Introducción</h2>
-<p>Cuando alguien inicia sesión en un sistema, el servidor suele anotar el evento: quién entró, cuándo y si falló. Esas anotaciones sirven para investigar incidentes, pero tienen un punto débil: están guardadas como texto común, y quien tenga acceso al servidor puede editar una línea sin que nadie lo note. Una bitácora que se puede reescribir en silencio no sirve como prueba.</p>
-<p>La herramienta criptográfica que usamos para resolver este problema es el <b>hash</b>. Una función hash criptográfica, como SHA-256 [1], recibe un texto de cualquier tamaño y devuelve una “huella” de 256 bits, que se escribe como 64 caracteres hexadecimales. Tiene tres propiedades que nos interesan. Primera, es determinista: el mismo texto produce siempre la misma huella. Segunda, un cambio mínimo en el texto, aunque sea una sola letra, produce una huella completamente distinta. Tercera, no se puede recuperar el texto a partir de la huella. Con ellas, la huella funciona como una prueba de que los datos no cambiaron.</p>
-<p>La idea básica de una <b>blockchain</b> es guardar los registros en bloques y hacer que cada bloque incluya el hash del bloque anterior [2]. Así, si se modifica un bloque, su hash cambia y el siguiente bloque deja de apuntar a él; para esconder el cambio habría que rehacer todos los bloques posteriores. Nuestro proyecto simula esta idea de forma deliberadamente sencilla: sin red distribuida, sin consenso y sin minería. Lo que sí implementamos y demostramos es el cálculo de hashes, el encadenamiento de registros y la detección de alteraciones.</p>
-<p>El proyecto, llamado MoinChain, se integró al servicio de autenticación de un sistema de punto de venta desarrollado con microservicios. Cada evento de seguridad (inicio de sesión exitoso o fallido, alta, modificación y baja de usuarios) se guarda ahora como un bloque de la cadena.</p>
+<h2>I. Introducción</h2>
+<p>Cuando alguien inicia sesión en un sistema, el servidor anota el evento: quién entró, cuándo y si falló. Esas anotaciones sirven para investigar incidentes, pero guardadas como texto común pueden editarse sin que nadie lo note. Una bitácora que se puede reescribir en silencio no sirve como prueba.</p>
+<p>Las funciones hash criptográficas ofrecen una solución sencilla. Una función hash recibe un mensaje de longitud variable y produce una salida de longitud fija, llamada hash [1], [2]. Se usan para lograr objetivos de seguridad como la autenticidad, las firmas digitales, el sellado de tiempo y la autenticación de entidades [1], y para verificar la integridad de los datos [2]. Su propiedad más útil aquí es que un cambio pequeño en la entrada modifica de forma notable la salida [2].</p>
+<p>El objetivo de este trabajo es aplicar esa idea a una bitácora real: guardar cada evento de seguridad del servicio de autenticación de un sistema de punto de venta como un bloque que incluye el hash del bloque anterior. El resultado, llamado MoinChain, implementa el cálculo de hashes, el encadenamiento de registros y la detección de alteraciones. El resto del artículo se organiza así: la sección II presenta el marco teórico; la III, el diseño; la IV, la implementación y las pruebas; la V, los resultados; la VI, las limitaciones; la VII, el trabajo futuro; y la VIII, las conclusiones.</p>
 
-<h2>2 Antecedentes</h2>
-<p>Encadenar hashes para proteger registros es anterior a las criptomonedas. Haber y Stornetta [3] propusieron en 1991 sellar documentos con la marca de tiempo de forma que cada sello incluyera el anterior, y Schneier y Kelsey [4] describieron en 1999 bitácoras de seguridad cuyo contenido pasado no puede alterarse sin ser detectado. Nakamoto [2] combinó esa idea con una red distribuida y un mecanismo de consenso. Nuestro trabajo se queda con la primera parte, la cadena de hashes en un solo servidor, que es suficiente para entender y demostrar la detección de alteraciones.</p>
+<h2>II. Marco teórico</h2>
+<h3>A. Funciones hash y sus propiedades</h3>
+<p>Una función hash se usa así: el valor hash se agrega al mensaje cuando se sabe que es correcto, y quien lo recibe lo autentica volviendo a calcular el hash [1]. Se espera que una función hash fuerte cumpla tres requisitos: resistencia a colisiones, resistencia a la preimagen y resistencia a la segunda preimagen [1]. Además, se busca el efecto avalancha: si la entrada cambia un poco, por ejemplo un solo bit, la salida debe cambiar de forma importante, por ejemplo con la mitad de sus bits distintos [1]. Si no lo cumple, la salida es más predecible y la función es más fácil de atacar [1].</p>
+<h3>B. SHA-256</h3>
+<p>SHA-256 pertenece a la familia SHA-2 publicada por el NIST y genera un hash de 256 bits [1], [2]. Procesa el mensaje en bloques de 512 bits, que antes rellena con un bit 1, ceros y la longitud original en 64 bits, y aplica 64 rondas de operaciones sobre bits [2]. Se usa en el almacenamiento de contraseñas, las firmas digitales, los certificados SSL y las cadenas de bloques [2]. Se ha reportado un ataque sobre una versión reducida de SHA-256 (46 de sus 64 pasos) [1], pero se considera resistente a la mayoría de los ataques prácticos [2]. En cambio, MD5 produce solo 128 bits y es vulnerable a colisiones, por lo que no se recomienda en aplicaciones de seguridad modernas [2]. En Java, SHA-256 está disponible mediante la clase <code>MessageDigest</code> de la Arquitectura Criptográfica de Java, indicando el nombre del algoritmo [2].</p>
+<h3>C. Hash y cadenas de bloques</h3>
+<p>El hash es uno de los componentes de una cadena de bloques [2], y SHA-256 es la opción habitual en esa tecnología [2]. Según la revisión de la literatura de Kari [2], un estudio aplicó SHA-256 a registros contables para que fueran difíciles de modificar: cualquier intento de cambiar un registro obligaría a actualizar la cadena en todos los nodos, y el método resultó eficaz para conservar la integridad de los registros. Este trabajo toma esa idea en su forma más simple: una cadena de hashes en un solo servidor, sin red de nodos.</p>
 
-<h2>3 Diseño de la solución</h2>
-<h3>3.1 Estructura de los bloques</h3>
-<p>Cada registro de la cadena se guarda como un documento en una base de datos MongoDB y tiene los cinco campos de la Tabla 1.</p>
+<h2>III. Diseño de la solución</h2>
+<h3>A. Estructura de los bloques</h3>
+<p>Cada registro se guarda como un documento en MongoDB con los cinco campos de la Tabla I.</p>
+<p class="tcap">TABLA I. CAMPOS DE UN BLOQUE</p>
 <table>
 <tr><th>Campo</th><th>Descripción</th></tr>
-<tr><td><code>id</code></td><td>Número de bloque, consecutivo desde 1. Es la clave primaria.</td></tr>
-<tr><td><code>timestamp</code></td><td>Fecha y hora de creación, con precisión de milisegundos.</td></tr>
-<tr><td><code>datos</code></td><td>El evento registrado, por ejemplo <code>evento=LOGIN_EXITOSO …</code></td></tr>
-<tr><td><code>prev_hash</code></td><td>Hash del bloque anterior (64 ceros en el primer bloque).</td></tr>
-<tr><td><code>hash_actual</code></td><td>Hash SHA-256 de este bloque.</td></tr>
+<tr><td><code>id</code></td><td>Número de bloque, consecutivo desde 1 (clave primaria)</td></tr>
+<tr><td><code>timestamp</code></td><td>Fecha y hora de creación, en milisegundos</td></tr>
+<tr><td><code>datos</code></td><td>Evento registrado, p. ej. <code>evento=LOGIN_EXITOSO …</code></td></tr>
+<tr><td><code>prev_hash</code></td><td>Hash del bloque anterior (64 ceros en el primero)</td></tr>
+<tr><td><code>hash_actual</code></td><td>Hash SHA-256 del bloque</td></tr>
 </table>
-<p class="cap"><b>Tabla 1.</b> Campos de un bloque.</p>
+<h3>B. Cálculo del hash y encadenamiento</h3>
+<p>El hash de cada bloque se calcula con cuatro de sus campos:</p>
+<p class="eq"><code>hash_actual = SHA-256( id | timestamp | datos | prev_hash )</code> &nbsp;&nbsp;(1)</p>
+<p>Como <code>prev_hash</code> forma parte de lo que se procesa, el hash de un bloque depende del anterior, que depende del que está antes, y así hasta el principio. El primer bloque, llamado génesis, usa 64 ceros como <code>prev_hash</code>. Para que el resultado sea siempre reproducible se tomaron tres decisiones. Primera, el timestamp se escribe como número (milisegundos desde 1970) y se trunca a milisegundos antes de calcular el hash, porque MongoDB no guarda más precisión; sin este cuidado, el hash recalculado al leer el bloque no coincidiría y la cadena parecería dañada sin que nadie la tocara. Segunda, los campos se separan con el carácter “|” y el texto se codifica en UTF-8, para que el resultado no dependa del sistema operativo. Tercera, no hay ambigüedad aunque <code>datos</code> contenga ese carácter, porque <code>id</code> y <code>timestamp</code> son números y <code>prev_hash</code> mide siempre 64 caracteres.</p>
+<h3>C. Verificación de la cadena</h3>
+<p>La verificación recorre los bloques en orden y hace tres preguntas a cada uno, de forma parecida a como el receptor de un mensaje vuelve a calcular su hash [1]. Primera: ¿su número es el esperado? Si no, falta un bloque (<code>BLOQUE_FALTANTE</code>). Segunda: ¿el hash que se calcula ahora coincide con el guardado? Si no, el contenido fue modificado (<code>HASH_ALTERADO</code>). Tercera: ¿su <code>prev_hash</code> es igual al <code>hash_actual</code> del bloque anterior? Si no, el enlace está roto (<code>ENLACE_ROTO</code>). No se detiene en el primer error: reporta todos los bloques dañados con su motivo y concluye si la cadena es válida o está corrupta.</p>
+<p>La tercera pregunta es la que hace útil el encadenamiento. Quien cambie los datos de un bloque y recalcule su hash lo deja coherente consigo mismo, pero el bloque siguiente sigue apuntando al hash viejo y la verificación lo señala.</p>
+<h3>D. Agregado de bloques</h3>
+<p>Para agregar un bloque se lee el último, se toma su hash como <code>prev_hash</code>, se asigna el número siguiente y se guarda. Si dos eventos ocurren al mismo tiempo, ambos podrían intentar crear el mismo número y bifurcar la cadena. Como el número es la clave primaria, MongoDB rechaza el segundo intento y el programa lo reintenta, hasta cinco veces. Si no se puede escribir en la cadena, el error se anota en el registro del servidor pero no se impide que el usuario inicie sesión.</p>
 
-<h3>3.2 Cálculo del hash y encadenamiento</h3>
-<p>El hash de cada bloque se calcula uniendo cuatro de sus campos:</p>
-<p class="formula">hash_actual = SHA-256( id | timestamp | datos | prev_hash )</p>
-<p>Como <code>prev_hash</code> es parte de lo que se hashea, el hash de un bloque depende del anterior, que a su vez depende del que está antes, y así hasta el principio. El primer bloque, llamado génesis, no tiene anterior y usa 64 ceros como <code>prev_hash</code>. Tomamos tres decisiones para que el cálculo sea siempre reproducible. El timestamp se escribe como un número (milisegundos desde 1970) y se trunca a milisegundos antes de calcular el hash, porque MongoDB no guarda más precisión; sin ese cuidado, el hash recalculado al leer el bloque no coincidiría con el original y la cadena parecería corrupta sin que nadie la tocara. Los campos se separan con el carácter “|” y el texto se codifica siempre en UTF-8, para que el resultado no dependa del sistema operativo. Además, no hay ambigüedad aunque <code>datos</code> contenga ese carácter, porque <code>id</code> y <code>timestamp</code> son números y <code>prev_hash</code> mide siempre 64 caracteres.</p>
+<h2>IV. Implementación y pruebas</h2>
+<p>La solución está escrita en Java con Spring Boot y MongoDB, dentro del servicio de autenticación. El hash se calcula con la clase <code>MessageDigest</code> con el algoritmo “SHA-256” [2]. El código de la cadena está en un paquete propio con una clase por responsabilidad: una calcula el hash, otra representa el bloque, otra verifica la cadena, otra agrega y consulta bloques y otra expone la interfaz web. La clase que ya registraba los eventos de seguridad ahora también los agrega a la cadena. No se guardan contraseñas ni tokens en ningún bloque.</p>
+<p>La aplicación ofrece tres rutas, solo para usuarios administradores porque los bloques contienen correos electrónicos: <code>POST /auth/cadena</code> agrega un registro al final, <code>GET /auth/cadena</code> muestra todos los registros con sus hashes y <code>GET /auth/cadena/verificar</code> verifica la cadena. Se escribieron 21 pruebas automáticas nuevas (el servicio completo tiene 97 y todas pasan). Cubren una cadena íntegra y una vacía, datos alterados, un atacante que recalcula el hash, un bloque eliminado, un génesis manipulado, varios bloques dañados a la vez, el reintento ante escrituras simultáneas y los permisos de las rutas.</p>
 
-<h3>3.3 Verificación de la cadena</h3>
-<p>La verificación recorre todos los bloques en orden y hace tres preguntas a cada uno. Primera: ¿su número es el que se esperaba? Si no, falta un bloque (<code>BLOQUE_FALTANTE</code>). Segunda: ¿el hash que se calcula ahora con sus datos coincide con el guardado? Si no, el contenido fue modificado (<code>HASH_ALTERADO</code>). Tercera: ¿su <code>prev_hash</code> es igual al <code>hash_actual</code> del bloque anterior? Si no, el enlace está roto (<code>ENLACE_ROTO</code>). La verificación no se detiene en el primer error: reporta todos los bloques dañados y el motivo de cada uno, y concluye si la cadena es válida o está corrupta.</p>
-<p>La tercera pregunta es la que hace útil el encadenamiento. Un atacante hábil puede cambiar los datos de un bloque y recalcular su hash para que ese bloque parezca correcto, pero entonces el bloque siguiente sigue apuntando al hash viejo y la verificación lo señala.</p>
-
-<h3>3.4 Agregar bloques</h3>
-<p>Para agregar un bloque se lee el último, se toma su hash como <code>prev_hash</code>, se asigna el número siguiente y se guarda. Si dos eventos ocurren al mismo tiempo, ambos podrían intentar crear el mismo número de bloque y bifurcar la cadena. Como el número es la clave primaria, MongoDB rechaza el segundo intento y el programa vuelve a leer el último bloque y lo reintenta, hasta cinco veces. Si por cualquier motivo no se puede escribir en la cadena, el error se anota en el registro del servidor pero no se impide el inicio de sesión del usuario.</p>
-
-<h2>4 Implementación</h2>
-<p>La solución está escrita en Java con Spring Boot y MongoDB, dentro del servicio de autenticación (<code>ms-auth</code>). El código de la cadena está en un paquete propio con una clase por responsabilidad: una calcula el hash, otra representa el bloque, otra verifica la cadena, otra agrega y consulta bloques y otra expone la interfaz web. La clase que ya registraba los eventos de seguridad ahora, además de escribir el evento en el registro de texto, lo agrega a la cadena. En ningún bloque se guardan contraseñas ni tokens.</p>
-<p>La aplicación ofrece tres rutas, disponibles solo para usuarios con rol administrador porque los bloques contienen correos electrónicos: <code>POST /auth/cadena</code> agrega un registro al final de la cadena, <code>GET /auth/cadena</code> muestra todos los registros en orden con sus hashes y <code>GET /auth/cadena/verificar</code> verifica la cadena y reporta si es válida o dónde fue alterada.</p>
-<p>Para comprobar el funcionamiento escribimos 21 pruebas automáticas nuevas (el servicio completo tiene ahora 97 y todas pasan). Cubren una cadena íntegra y una vacía, datos alterados, un atacante que recalcula el hash del bloque modificado, un bloque eliminado, un bloque génesis manipulado, varios bloques dañados a la vez, el reintento ante escrituras simultáneas y los permisos de las tres rutas. Las instrucciones para compilar y ejecutar el proyecto están en el archivo README del repositorio.</p>
-
-<h2>5 Resultados</h2>
-<p>Las figuras siguientes son capturas de la terminal durante una ejecución real de la demostración, con el servicio conectado a MongoDB.</p>
-<p><b>Agregando registros.</b> En la Figura 1 se hace un inicio de sesión con contraseña incorrecta, uno correcto y un registro manual. Cada evento queda guardado como un bloque.</p>
+<h2>V. Resultados y discusión</h2>
+<p>Las figuras son capturas de la terminal durante una ejecución real del script de demostración, con el servicio conectado a MongoDB.</p>
+<h3>A. Efecto avalancha</h3>
+<p>Primero se comprobó el comportamiento del hash descrito en la sección II. Se calculó el SHA-256 de dos textos que difieren en una sola letra (Tabla II). Los hashes difieren en 124 de 256 bits (48 %) y en 61 de sus 64 caracteres hexadecimales, un valor cercano a la mitad de bits distintos que se espera de una función con buen efecto avalancha [1].</p>
+<p class="tcap">TABLA II. EFECTO AVALANCHA CON UN CAMBIO DE UNA LETRA</p>
+<table>
+<tr><th>Texto</th><th>SHA-256 (primeros 24 caracteres)</th></tr>
+<tr><td><code>evento=LOGIN_EXITOSO rol=ADMIN</code></td><td><code>19a2218c0a845efed9f70ef6…</code></td></tr>
+<tr><td><code>evento=LOGIN_EXITOSO rol=ADMIM</code></td><td><code>2526ff3dc50365bb78061c41…</code></td></tr>
+</table>
+<h3>B. Funcionamiento de la cadena</h3>
+<p><b>Agregando registros.</b> En la Fig. 1 se hace un inicio de sesión con contraseña incorrecta, uno correcto y un registro manual. Cada evento queda guardado como un bloque.</p>
 <figure><div class="term"><div class="barra">$ bash demo.sh   (paso 1)</div><pre>-&gt; Login fallido (contraseña incorrecta)
 HTTP 401
 -&gt; Login exitoso del ADMIN
 token obtenido (oculto)
--&gt; Registro manual (POST /auth/cadena)</pre></div><figcaption><b>Figura 1.</b> Agregado de registros: dos eventos de inicio de sesión y un registro manual.</figcaption></figure>
-<p><b>Mostrando la cadena.</b> La Figura 2 muestra los tres bloques en orden. El <code>prevHash</code> de cada bloque es igual al <code>hashActual</code> del anterior, y el primero apunta al génesis (64 ceros).</p>
+-&gt; Registro manual (POST /auth/cadena)</pre></div><figcaption><b>Fig. 1.</b> Agregado de registros: dos eventos de inicio de sesión y un registro manual.</figcaption></figure>
+<p><b>Mostrando la cadena.</b> La Fig. 2 muestra los tres bloques en orden. El <code>prevHash</code> de cada bloque es igual al <code>hashActual</code> del anterior, y el primero apunta al génesis.</p>
 <figure><div class="term"><div class="barra">$ curl /auth/cadena</div><pre>[
   {
     "id": 1,
@@ -106,22 +113,22 @@ token obtenido (oculto)
     "prevHash": "50c9fb162d26fb5df5573a2f265c7180a9524899aec22e6da9628002cf7c4a86",
     "hashActual": "2d76e7ee1ea979291b017ce3f9f3c0e7678011fb3522b92deeaed7b64f574eb4"
   }
-]</pre></div><figcaption><b>Figura 2.</b> Cadena completa con los hashes de cada bloque.</figcaption></figure>
-<p><b>Verificando la integridad.</b> Con la cadena sin tocar, la verificación la declara válida (Figura 3).</p>
+]</pre></div><figcaption><b>Fig. 2.</b> Cadena completa con los hashes de cada bloque.</figcaption></figure>
+<p><b>Verificando la integridad.</b> Con la cadena sin tocar, la verificación la declara válida (Fig. 3).</p>
 <figure><div class="term"><div class="barra">$ curl /auth/cadena/verificar</div><pre>{
   "valida": true,
   "totalBloques": 3,
   "problemas": [],
   "mensaje": "Cadena válida: 3 bloque(s) verificados, sin alteraciones"
-}</pre></div><figcaption><b>Figura 3.</b> Verificación de una cadena íntegra.</figcaption></figure>
-<p><b>Detectando una alteración.</b> Para simular el ataque se modifica el bloque 2 directamente en la base de datos, sin pasar por la aplicación (Figura 4). Al verificar de nuevo, la cadena queda marcada como corrupta y se señala el bloque exacto y el tipo de problema (Figura 5).</p>
+}</pre></div><figcaption><b>Fig. 3.</b> Verificación de una cadena íntegra.</figcaption></figure>
+<p><b>Detectando una alteración.</b> Para simular el ataque se modifica el bloque 2 directamente en la base de datos, sin pasar por la aplicación (Fig. 4). Al verificar de nuevo, la cadena queda marcada como corrupta y se señala el bloque exacto y el tipo de problema (Fig. 5).</p>
 <figure><div class="term"><div class="barra">$ mongosh  (updateOne sobre el bloque 2)</div><pre>{
   acknowledged: true,
   insertedId: null,
   matchedCount: 1,
   modifiedCount: 1,
   upsertedCount: 0
-}</pre></div><figcaption><b>Figura 4.</b> Ataque: se edita el contenido del bloque 2 directamente en MongoDB.</figcaption></figure>
+}</pre></div><figcaption><b>Fig. 4.</b> Ataque: se edita el contenido del bloque 2 directamente en MongoDB.</figcaption></figure>
 <figure><div class="term"><div class="barra">$ curl /auth/cadena/verificar</div><pre>{
   "valida": false,
   "totalBloques": 3,
@@ -133,32 +140,33 @@ token obtenido (oculto)
     }
   ],
   "mensaje": "CADENA CORRUPTA: 1 problema(s) detectado(s) en 3 bloque(s)"
-}</pre></div><figcaption><b>Figura 5.</b> La verificación detecta la alteración y señala el bloque 2.</figcaption></figure>
-<p><b>Comprobaciones adicionales.</b> Para confirmar que el hash no depende de nuestra implementación en Java, recalculamos el hash del bloque 1 con un programa distinto escrito en Node.js, usando solo los campos guardados en la base de datos; el resultado coincide (Figura 6). También detuvimos y volvimos a iniciar el servicio: los bloques seguían en la base de datos y la alteración del bloque 2 continuó detectándose, lo que confirma la persistencia.</p>
+}</pre></div><figcaption><b>Fig. 5.</b> La verificación detecta la alteración y señala el bloque 2.</figcaption></figure>
+<h3>C. Comprobaciones adicionales</h3>
+<p>Para confirmar que el resultado no depende de la implementación en Java, se recalculó el hash del bloque 1 con un programa distinto escrito en Node.js, usando solo los campos guardados en la base de datos; el resultado coincide (Fig. 6). También se detuvo y volvió a iniciar el servicio: los bloques seguían en la base de datos y la alteración del bloque 2 continuó detectándose, lo que confirma la persistencia.</p>
 <figure><div class="term"><div class="barra">$ node verificar.js</div><pre>Bloque 1 - hash guardado en MongoDB : e33bae6f2516b393e1e925b206d8d9c12838735402b95e92eafd010c45b8e8fc
 Bloque 1 - hash recalculado en Node : e33bae6f2516b393e1e925b206d8d9c12838735402b95e92eafd010c45b8e8fc
-Coinciden: true</pre></div><figcaption><b>Figura 6.</b> El mismo hash calculado de forma independiente.</figcaption></figure>
+Coinciden: true</pre></div><figcaption><b>Fig. 6.</b> El mismo hash calculado de forma independiente.</figcaption></figure>
+<h3>D. Discusión</h3>
+<p>Los resultados muestran que la verificación identifica el bloque alterado y el tipo de problema. Las pruebas automáticas cubren, además, los casos en que el atacante recalcula el hash del bloque modificado (el error aparece en el bloque siguiente) y en que se elimina un bloque. Existe un caso que no se detecta: si se altera y se recalcula el último bloque, la cadena resulta válida, porque no hay un bloque posterior ni un valor externo con el cual compararla. Esta limitación se analiza en la sección siguiente.</p>
 
-<h2>6 Limitaciones</h2>
-<p>Este sistema no es una blockchain completa. Hay una sola copia de los datos en un solo servidor, así que no existe una red de nodos que se pongan de acuerdo ni minería que encarezca reescribir el pasado. Quien controle toda la base de datos puede modificar un bloque y recalcular los hashes de todos los siguientes; la cadena resultante parecería válida. Por el mismo motivo, si se altera y se recalcula el último bloque, o si se borran los bloques finales, la verificación no lo nota, porque no hay un valor externo contra el cual comparar. Además, el hash prueba que los datos no cambiaron, pero no quién los escribió, porque los bloques no están firmados. Por último, los eventos se guardan en texto claro: el hash protege su integridad, no su confidencialidad, y por eso el acceso a la cadena se limita a administradores. Verificar toda la cadena también es costoso si crece mucho.</p>
+<h2>VI. Limitaciones</h2>
+<p>Este sistema no es una blockchain completa. Hay una sola copia de los datos en un solo servidor, por lo que no existe una red de nodos que se pongan de acuerdo, a diferencia del esquema descrito en la revisión de Kari [2], donde cada nodo debe actualizar la cadena. Quien controle toda la base de datos puede modificar un bloque y recalcular los hashes de todos los siguientes, y la cadena resultante parecería válida. Por el mismo motivo, no se detecta que se altere el último bloque o que se borren los bloques finales. Además, el hash prueba que los datos no cambiaron, pero no quién los escribió, porque los bloques no están firmados. Los eventos se guardan en texto claro: el hash protege su integridad, no su confidencialidad, y por eso el acceso se limita a administradores. Por último, la verificación recorre toda la cadena, lo cual es costoso si crece mucho; la escalabilidad y la validación en condiciones reales también aparecen como retos pendientes en los estudios revisados por Kari [2].</p>
 
-<h2>7 Posibles mejoras</h2>
+<h2>VII. Trabajo futuro</h2>
 <ul>
-<li><b>Firma digital.</b> Firmar cada bloque con una llave privada (por ejemplo ECDSA o Ed25519) para que nadie sin la llave pueda fabricar bloques válidos y para saber quién escribió cada uno.</li>
-<li><b>Ancla externa.</b> Guardar periódicamente el último hash en otro lugar (otro servidor o un servicio de sellado de tiempo) para detectar el borrado de los últimos bloques.</li>
-<li><b>Varios nodos.</b> Replicar la cadena en más de un servidor y comparar sus hashes, acercándola a un esquema distribuido.</li>
-<li><b>Árbol de Merkle.</b> Agrupar los bloques en un árbol de hashes para verificar un bloque sin recorrer toda la cadena.</li>
+<li><b>Firma digital.</b> Firmar cada bloque con una llave privada, de modo que nadie sin la llave pueda fabricar bloques válidos y se sepa quién escribió cada uno. Los hash se usan como base de las firmas digitales [1], [2].</li>
+<li><b>Ancla externa.</b> Guardar periódicamente el último hash en otro lugar para detectar el borrado de los últimos bloques.</li>
+<li><b>Varios nodos.</b> Replicar la cadena en más de un servidor y comparar sus hashes.</li>
+<li><b>Árbol de Merkle.</b> Agrupar los bloques en un árbol binario de hashes, técnica usada en esquemas de firma basados en hash [2], para verificar un bloque sin recorrer toda la cadena.</li>
 <li><b>Verificación automática.</b> Ejecutarla de forma periódica y avisar a un administrador si detecta una alteración.</li>
 </ul>
 
-<h2>8 Conclusiones</h2>
-<p>Bastan una función hash y un campo que apunte al registro anterior para obtener una bitácora cuya manipulación es detectable y localizable. La parte criptográfica del proyecto es corta; el cuidado estuvo en los detalles de ingeniería que hacen que la verificación sea confiable, como la precisión del timestamp, el formato exacto de lo que se hashea y las escrituras simultáneas. Las limitaciones muestran qué aporta una blockchain real además del encadenamiento: firmas, copias en varios nodos y un mecanismo de consenso. Aun así, esta versión sencilla cumple su propósito: si alguien modifica un registro pasado, la cadena lo delata.</p>
+<h2>VIII. Conclusiones</h2>
+<p>Una función hash y un campo que apunte al registro anterior bastan para obtener una bitácora cuya manipulación es detectable y localizable. La parte criptográfica es corta, pues SHA-256 ya viene disponible en Java [2]; el cuidado estuvo en los detalles de ingeniería que hacen confiable la verificación: la precisión del timestamp, el formato exacto de lo que se procesa y las escrituras simultáneas. Las limitaciones muestran qué aporta una blockchain real además del encadenamiento: firmas, copias en varios nodos y consenso. Aun así, esta versión sencilla cumple su propósito: si alguien modifica un registro pasado, la cadena lo delata.</p>
 
 <h2>Referencias</h2>
 <ol class="ref">
-<li>National Institute of Standards and Technology: Secure Hash Standard (SHS). FIPS PUB 180-4 (2015).</li>
-<li>Nakamoto, S.: Bitcoin: A Peer-to-Peer Electronic Cash System (2008).</li>
-<li>Haber, S., Stornetta, W.S.: How to Time-Stamp a Digital Document. Journal of Cryptology 3(2), 99–111 (1991).</li>
-<li>Schneier, B., Kelsey, J.: Secure Audit Logs to Support Computer Forensics. ACM Transactions on Information and System Security 2(2), 159–176 (1999).</li>
+<li>R. Roshdy, M. Fouad y M. Aboul-Dahab, “Design and implementation a new security hash algorithm based on MD5 and SHA-256,” <i>International Journal of Engineering Sciences &amp; Emerging Technologies</i>, vol. 6, no. 1, pp. 29–36, ago. 2013.</li>
+<li>M. Kari, “A comprehensive performance study of hashing algorithms: MD5, SHA-256, and SHA-512 using Java,” <i>International Journal of Current Engineering and Technology</i>, vol. 13, no. 6, pp. 619–626, dic. 2023.</li>
 </ol>
 </body></html>
