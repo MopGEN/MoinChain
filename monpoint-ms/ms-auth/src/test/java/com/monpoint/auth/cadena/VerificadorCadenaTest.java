@@ -9,10 +9,7 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-/**
- * Prueba del núcleo criptográfico sin base de datos: cadena válida y cada tipo de ataque
- * (proyecto final, secciones 4.2.3 y 4.4).
- */
+/** Hash, cadena válida y cada tipo de alteración, sin base de datos. */
 class VerificadorCadenaTest {
 
     /** Construye una cadena válida de {@code n} bloques enlazados. */

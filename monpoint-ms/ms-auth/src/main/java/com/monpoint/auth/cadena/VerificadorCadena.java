@@ -7,17 +7,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Verifica la integridad de la cadena (sección 4.2, punto 3 del proyecto).
+ * Verifica la integridad de la cadena. No usa la base de datos: recibe los bloques ya ordenados
+ * por id, así que se puede probar con listas en memoria.
  * <p>
- * Es una clase pura (no toca la base de datos): recibe los bloques ya ordenados por id. Así se puede
- * probar con listas en memoria, sin MongoDB.
- * <p>
- * Para cada bloque revisa tres cosas y <b>sigue de largo</b> aunque encuentre un error, para reportar
- * todos los bloques dañados y no solo el primero:
+ * A cada bloque le hace tres preguntas y sigue de largo aunque falle alguna, para reportar
+ * todos los bloques dañados:
  * <ol>
- *   <li>Su número es el esperado (consecutivo, desde 1); si no, se borró uno.</li>
- *   <li>Su hash recalculado coincide con el guardado; si no, alguien cambió sus datos.</li>
- *   <li>Su {@code prev_hash} coincide con el {@code hash_actual} del bloque anterior; si no, el enlace se rompió.</li>
+ *   <li>¿Su número es el esperado? Si no, se borró un bloque.</li>
+ *   <li>¿Su hash recalculado coincide con el guardado? Si no, se modificó su contenido.</li>
+ *   <li>¿Su prev_hash es el hash_actual del bloque anterior? Si no, el enlace se rompió.</li>
  * </ol>
  */
 public final class VerificadorCadena {
@@ -49,8 +47,7 @@ public final class VerificadorCadena {
                         "prev_hash no coincide con el hash_actual del bloque anterior"));
             }
 
-            // Se avanza con el hash GUARDADO (no el recalculado): así el bloque siguiente se compara
-            // contra lo que realmente dice la base de datos, como pide el proyecto.
+            // Se avanza con el hash guardado (no el recalculado) para comparar contra lo que dice la base.
             hashAnterior = bloque.hashActual();
             idEsperado = bloque.id() + 1;
         }

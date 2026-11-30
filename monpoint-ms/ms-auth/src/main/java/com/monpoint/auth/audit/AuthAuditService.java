@@ -12,10 +12,8 @@ import org.springframework.stereotype.Service;
  * Bitácora de eventos de seguridad (RNF-13) en formato {@code clave=valor}, fácil de filtrar
  * con grep o de indexar en un agregador de logs.
  * <p>
- * Además del log, cada evento se registra como un bloque de la cadena de auditoría
- * ({@link CadenaService}): el log se puede editar sin dejar rastro, la cadena no (proyecto final de
- * Criptografía, sección 2). El mismo texto se usa para ambos, así que lo que dice el log es lo que
- * queda protegido por el hash.
+ * Cada evento también se agrega como bloque a la cadena de auditoría ({@link CadenaService}); el
+ * mismo texto va al log y a la cadena.
  * <p>
  * No lee el {@code X-Request-ID} por su cuenta: {@link RequestIdFilter} ya lo dejó en el MDC y
  * {@code logging.pattern.level} lo imprime en cada línea, así que un evento se puede
