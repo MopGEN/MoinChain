@@ -1,5 +1,5 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8">
-<title>Eslabones que no se rompen en silencio</title>
+<title>Integridad de bitácoras de autenticación mediante el encadenamiento de hashes SHA-256</title>
 <style>
 @page{size:A4;margin:2.2cm 2.4cm}
 *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
@@ -26,10 +26,10 @@ ul{margin:2pt 0 5pt 16pt;padding:0}li{margin:0 0 2pt}
 ol.ref{padding-left:22pt;margin:2pt 0 0}ol.ref li{margin-bottom:4pt;text-align:left}
 </style></head><body>
 
-<h1>Eslabones que no se rompen en silencio: una bitácora de autenticación encadenada con SHA-256 (MoinChain)</h1>
+<h1>Integridad de bitácoras de autenticación mediante el encadenamiento de hashes SHA-256</h1>
 <p class="aut">Víctor Manuel Ortiz Pérez y Oscar Alejandro Bermúdez Cota</p>
 <p class="afi">Ingeniería en Ciencias Computacionales, Universidad de Guadalajara, México<br>
-Criptografía (IH063) · Profesor: César Alejandro García García</p>
+Criptografía · Profesor: César Alejandro García García</p>
 
 <p class="res"><b>Resumen—</b>Las bitácoras de seguridad suelen guardarse como texto que cualquiera con acceso puede modificar sin dejar huella. En este artículo se convierte la bitácora de un servicio de autenticación en una cadena de bloques simple: cada registro guarda un hash SHA-256 que depende del registro anterior, de modo que alterar un dato pasado rompe la cadena y el sistema lo detecta y señala el bloque afectado. Se describen la estructura de datos, la lógica de encadenamiento y la verificación, y se muestran resultados de una ejecución real que incluye un ataque simulado. También se explica por qué el sistema no es una blockchain completa y qué mejoras podrían hacerlo más robusto.</p>
 <p class="res"><b>Palabras clave—</b>función hash, SHA-256, cadena de bloques, integridad de datos, bitácora de auditoría.</p>
